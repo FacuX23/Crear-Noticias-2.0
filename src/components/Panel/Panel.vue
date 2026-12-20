@@ -3,9 +3,11 @@ import { onMounted } from 'vue'
 import './panel.css'
 import './ripple-efect.js'
 import { initPanel } from './panel.js'
+import { initNavIndicator } from './nav-indicator.js'
 
 onMounted(() => {
   initPanel()
+  initNavIndicator() 
 })
 </script>
 
