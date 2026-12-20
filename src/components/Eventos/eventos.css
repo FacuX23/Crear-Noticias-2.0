@@ -1,0 +1,589 @@
+:root {
+    --neutral-background: 255,255,255;
+    --neutral-on-background: 0,0,0;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+    background-color: #f9fafb;
+    -webkit-tap-highlight-color: transparent;
+}
+
+::-webkit-scrollbar {
+width: 10px;
+}
+
+::-webkit-scrollbar-track {
+background: #f1f5f9;
+border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+background: #2563eb;
+border-radius: 999px;
+border: 2px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+background: #1d4ed8;
+}
+
+/* Header */
+.page-eventos .header {
+    background-color: #f9fafbcf;
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid #eeebeb;
+}
+
+@media (min-width: 768px) {
+    /* Navbar fijo solo en desktop: conserva fondo/borde y queda debajo de
+       las modales de tarjeta y login. */
+    .page-eventos .header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 5;
+    }
+
+    /* Compensa la altura del header fijo: contenedor 2rem + logo 2.8rem. */
+    .page-eventos .min-h-screen {
+        padding-top: calc(2.8rem + 2rem + 1px);
+    }
+}
+
+.page-eventos .header-container {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 1rem 1.5rem;
+}
+
+.page-eventos .header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+.page-eventos .logo-link {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    text-decoration: none;
+}
+
+.page-eventos .logo-icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-eventos .logo-letter {
+    color: white;
+    font-weight: bold;
+    font-size: 1.125rem;
+}
+
+.page-eventos .logo-text {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 900;
+    font-size: 1.25rem;
+    color: #0f172a;
+    letter-spacing: -0.025em;
+}
+
+/* Desktop Navigation */
+.page-eventos .nav {    
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 900;
+    display: none;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+    .page-eventos .nav {
+        display: flex;
+    }
+}
+
+.page-eventos .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #475569;
+    padding: 0.625rem 1rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.page-eventos .nav-link:hover {
+    color: #2563eb;
+    background: rgb(113 185 255 / 25%);
+    box-shadow: 1px 1px 1px 0px rgb(156 204 249 / 60%) inset, -1px -1px 1px 0px rgb(208 208 208 / 62%) inset, 0px 0px 16px 0px rgba(var(--neutral-on-background), 0.08);
+
+}
+
+.page-eventos .nav-icon {
+    width: 1rem;
+    height: 1rem;
+}
+
+.page-eventos .nav-text {
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+.page-eventos .nav-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #2563eb;
+    color: white;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s;
+    margin-left: 1rem;
+}
+
+.page-eventos .nav-button:hover {
+    background-color: #1d4ed8;
+}
+
+/* Mobile Menu Button */
+.page-eventos .mobile-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem;
+    color: #475569;
+}
+
+@media (min-width: 768px) {
+    .page-eventos .mobile-menu-button {
+        display: none;
+    }
+}
+
+.page-eventos .menu-icon {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+/* Mobile Navigation */
+.page-eventos .mobile-nav {
+    display: none;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f1f5f9;
+    margin-top: 1rem;
+}
+
+.page-eventos .mobile-nav.active {
+    display: flex;
+}
+
+@media (min-width: 768px) {
+    .page-eventos .mobile-nav {
+        display: none !important;
+    }
+}
+
+.page-eventos .mobile-nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #475569;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+.page-eventos .mobile-nav-link:hover {
+    color: #2563eb;
+    background-color: #eff6ff;
+}
+
+.page-eventos .mobile-nav-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: #2563eb;
+    color: white;
+    padding: 0.75rem 1.25rem;
+    border-radius: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.page-eventos .mobile-nav-button:hover {
+    background-color: #1d4ed8;
+}
+
+.page-eventos .mobile-top-nav {
+    display: none;
+    border-radius: 18px 18px 0 0;
+}
+
+.page-eventos .mobile-top-item {
+    border: none;
+    background: transparent;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* gap: 0.25rem; */
+    padding: 0.35rem 0.1rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: inherit;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: all 0.2s;
+    min-width: 96px;
+}
+
+.page-eventos .mobile-nav-icon {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+}
+
+@media (max-width: 768px) {
+    .page-eventos .header {
+        display: none;
+    }
+
+    .page-eventos .header-container {
+        display: none;
+    }
+
+    .page-eventos .mobile-top-nav {
+        display: flex;
+        position: fixed;
+        top: auto;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 72px;
+        background: #ffffffc2;
+        backdrop-filter: blur(15px);
+        border-top: 1px solid #d1d5db;
+        z-index: 40;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        padding: 0 1rem;
+    }
+
+    .page-eventos .min-h-screen {
+        padding-bottom: 88px;
+    }
+
+    /* Skeletons: sin el basis fijo de desktop desbordan en móvil. */
+    .page-eventos .skeleton-public-card {
+        overflow: hidden;
+        max-width: 100%;
+    }
+
+    .page-eventos .skeleton-media,
+    .page-eventos .skeleton-content {
+        flex-basis: auto;
+        min-width: 0;
+    }
+
+    .page-eventos .skeleton-media {
+        min-height: 180px;
+    }
+
+    /* Misma protección que noticias: la grilla no pasa del viewport. */
+    .page-eventos .eventos-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .page-eventos card-item-evento {
+        min-width: 0;
+        max-width: 100%;
+    }
+}
+
+.page-eventos .min-h-screen {
+    background-color: #f9fafb;
+}
+
+.page-eventos .container {
+    max-width: 1152px;
+    margin: 0 auto;
+    padding: 4rem 1.5rem;
+}
+
+/* Page Header */
+.page-eventos .page-header {
+    margin-bottom: 3rem;
+}
+
+.page-eventos .page-title-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.page-eventos .page-icon {
+    width: 3rem;
+    height: 3rem;
+    background-color: #0f172a;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.page-eventos .page-icon .icon-large {
+    width: 1.5rem;
+    height: 1.5rem;
+    color: white;
+}
+
+.page-eventos .page-title {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 900;
+    font-size: 2.25rem;
+    color: #0f172a;
+}
+
+.page-eventos .page-description {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    color: #475569;
+    font-size: 1.125rem;
+}
+
+/* Loading State */
+.page-eventos .loading-state {
+    width: 100%;
+    padding: 2rem 0;
+}
+.page-eventos .spinner {
+    color: #cbd5e1;
+    animation: mm-spin 0.9s linear infinite;
+}
+
+@keyframes mm-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Empty State */
+.page-eventos .empty-state {
+    text-align: center;
+    padding: 5rem 0;
+}
+
+.page-eventos .empty-icon {
+    width: 5rem;
+    height: 5rem;
+    background-color: #f1f5f9;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.page-eventos .empty-icon .icon-xl {
+    width: 2.5rem;
+    height: 2.5rem;
+    color: #adb5bf;
+}
+
+.page-eventos .empty-title {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+    font-family: 'Bricolage Grotesque', sans-serif;
+}
+
+.page-eventos .empty-description {
+    color: #64748b;
+    font-family: 'Nunito', sans-serif;
+}
+
+/* Events Grid */
+.page-eventos .eventos-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    position: relative;
+}
+
+@media (min-width: 768px) {
+    .page-eventos .eventos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .page-eventos .eventos-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* ========================================
+   BOTÓN SCROLL TO TOP
+   ======================================== */
+
+.page-eventos .scroll-to-top {
+    position: fixed;
+    bottom: 46px;
+    right: -60px; /* Oculto fuera de la pantalla */
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(to bottom right, #1d4ed8, #3b82f6);
+    border: none;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+}
+
+.page-eventos .scroll-to-top.show {
+    right: 30px;
+    opacity: 1;
+}
+
+.page-eventos .scroll-to-top:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.page-eventos .scroll-to-top:active {
+    transform: translateY(-1px);
+}
+
+.page-eventos .scroll-to-top svg {
+    width: 24px;
+    height: 24px;
+    stroke: white;
+    stroke-width: 2.5;
+}
+
+/* Responsive para el botón */
+@media (max-width: 480px) {
+    .page-eventos .scroll-to-top {
+        width: 45px;
+        height: 45px;
+        bottom: 77px;
+    }
+
+    .page-eventos .scroll-to-top.show {
+        right: 20px;
+    }
+
+    .page-eventos .scroll-to-top svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* Skeletons */
+.page-eventos .skeleton {
+    background: linear-gradient(90deg, #e0e0e0 25%, #f5f5f5 50%, #e0e0e0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.page-eventos .skeleton-public-card {
+    display: flex;
+    flex-grow: 1;
+    flex-wrap: wrap;
+    background: #ecedfa;
+    border-radius: 28px;
+    padding: 8px;
+    gap: 8px;
+}
+
+.page-eventos .skeleton-media {
+    flex-grow: 1;
+    flex-basis: 400px;
+    aspect-ratio: 16/10;
+    border-radius: 20px;
+    min-height: 250px;
+}
+
+.page-eventos .skeleton-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    flex-basis: 400px;
+    padding: 24px;
+    gap: 12px;
+    justify-content: center;
+}
+
+.page-eventos .skeleton-title {
+    height: 32px;
+    width: 70%;
+    border-radius: 8px;
+}
+
+.page-eventos .skeleton-info-box {
+    height: 70px;
+    width: 100%;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.page-eventos .skeleton-text-line {
+    height: 18px;
+    width: 90%;
+    border-radius: 6px;
+}
+
+.page-eventos .skeleton-text-line.short {
+    width: 50%;
+}

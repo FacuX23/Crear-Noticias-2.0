@@ -1,0 +1,3106 @@
+:root {
+    --neutral-background: 255, 255, 255;
+    --neutral-on-background: 0, 0, 0;
+    --md-sys-color-neutral-background: 255, 255, 255;
+    --md-sys-color-neutral-on-background: 0, 0, 0;
+    --md-sys-color-background: #faf8ff
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #f9fafb;
+    -webkit-tap-highlight-color: transparent;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+    border-radius: 999px;
+}
+
+::-webkit-scrollbar-button {
+    width: 0px;
+    height: 0px;
+    display: none;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #2563eb;
+    border-radius: 999px;
+    border: 2px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #1d4ed8;
+}
+
+[data-sileo-description] {
+    color: #111111 !important;
+    /* Texto claro por defecto */
+}
+
+@media (prefers-color-scheme: dark) {
+    [data-sileo-description] {
+        color: #ffffffd6 !important;
+        /* Texto blanco en modo oscuro */
+    }
+}
+
+/* Las notificaciones SILEO se inyectan en document.body (fuera del panel) y su
+   CSS del CDN las deja en z-index 50, debajo de los modales y backdrops del
+   panel. [data-sileo-viewport] es el contenedor fixed raíz.
+   El !important es necesario: el <link> del CDN se inyecta después que las
+   hojas del build, así que con la misma especificidad ganaría el CDN. */
+[data-sileo-viewport] {
+    z-index: 9999 !important;
+}
+
+/* Loading Screen */
+.loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #f9fafb;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+}
+
+.spinner-large {
+    color: #cbd5e1;
+    animation: mm-spin 0.9s linear infinite;
+}
+
+.spinner-small {
+    animation: mm-spin 0.9s linear infinite;
+}
+
+/* Spinner lucide (LoaderCircle): gira sobre su propio centro. `fill-box` evita
+   que el giro se tome el box del <svg> y lo descentre. */
+.mm-spinner {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: mm-spin 0.9s linear infinite;
+}
+
+@keyframes mm-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Panel Wrapper */
+.panel-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 16rem;
+    background-color: white;
+    border-right: 1px solid #e5e7eb;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100vh;
+}
+
+.sidebar-header {
+    padding: 1.5rem;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+}
+
+.sidebar-logo .logo-icon {
+    width: 2.8rem;
+    height: 2.8rem;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sidebar-logo .logo-letter {
+    color: white;
+    font-weight: bold;
+    font-size: 1.125rem;
+}
+
+.sidebar-logo-text {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 900;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 1rem;
+}
+
+.sidebar-nav-item {
+    font-family: "Nunito Sans", sans-serif;
+    width: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 12px 16px;
+    border: none;
+    background: none;
+    border-radius: .75rem;
+    color: #475569;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .15s color, .15s background, .3s padding cubic-bezier(.38, .49, 0, 1.5);
+    margin-bottom: 0.25rem;
+    position: relative;
+    /* AGREGAR */
+    overflow: hidden;
+    /* AGREGAR */
+}
+
+.sidebar-nav-item:hover {
+    padding: 12px 18px;
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+.sidebar-nav-item.active {
+    padding: 0.75rem 1.5rem;
+    box-shadow: 0px 0px 32px -10px #2563eb;
+    background: #2563eb;
+    color: white;
+    animation: iconAnimation 125ms cubic-bezier(.48, 0, 0, 1);
+}
+
+
+/* Efecto Ripple */
+ripple {
+    margin: auto;
+    position: absolute;
+    background: rgba(0, 0, 0, 0.336);
+    pointer-events: none;
+    border-radius: 50%;
+    animation: rippleanimate 1s;
+    animation-timing-function: cubic-bezier(.22, 1.1, .53, .98);
+    opacity: 0;
+    filter: blur(12px);
+}
+
+@keyframes rippleanimate {
+    from {
+        transform: scale(0);
+        opacity: 0.5;
+    }
+
+    to {
+        transform: scale(1);
+    }
+}
+
+.sidebar-nav-item.active ripple {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+
+.sidebar-nav-item[data-tab="home"].active,
+.sidebar-nav-item[data-tab="logout"].active,
+.sidebar-nav-item[data-tab="account"].active {
+    background-color: transparent;
+    color: #475569;
+}
+
+.sidebar-nav-item[data-tab="home"]:not(.active),
+.sidebar-nav-item[data-tab="logout"]:not(.active),
+.sidebar-nav-item[data-tab="account"]:not(.active) {
+    background-color: transparent;
+    color: #475569;
+}
+
+.sidebar-nav-item[data-tab="home"]:hover,
+.sidebar-nav-item[data-tab="account"]:hover {
+    background-color: #f1f5f9;
+    color: #0f172a;
+}
+
+#logoutBtn:hover {
+    background-color: #ffebeb;
+    color: #ff0000;
+}
+
+.sidebar-icon {
+    flex-shrink: 0;
+    width: 20px;
+    height: 20px;
+}
+
+.sidebar-nav-divider {
+    height: 1px;
+    background-color: #e5e7eb;
+    margin: 0.75rem 0;
+}
+
+.sidebar-title {
+    font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-size: 16px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.05em;
+    margin-top: 32px;
+    margin-bottom: 12px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.sidebar-title2 {
+    font-family: ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+    font-size: 16px;
+    font-weight: 600;
+    color: #64748b;
+    letter-spacing: 0.05em;
+    margin-bottom: 12px;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    margin-left: 280px;
+    overflow-x: hidden;
+    width: calc(100% - 280px);
+}
+
+.content-wrapper {
+    max-width: 64rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+    padding-left: 2rem;
+    padding-right: 2rem;
+}
+
+.content-header {
+    margin-bottom: 2.5rem;
+}
+
+.content-title {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 900;
+    font-size: 1.875rem;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+}
+
+.content-subtitle {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    color: #64748b;
+    font-size: 1rem;
+}
+
+/* Add Button */
+.add-button {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    background: white;
+    border: 2px dashed #d1d5db;
+    border-radius: 20px;
+    color: #64748b;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 2rem;
+}
+
+.add-button:hover {
+    border-color: #60a5fa;
+    border-style: solid;
+    color: #2563eb;
+}
+
+.add-button:focus-visible {
+    outline-color: #60a5fa !important;
+    border-style: solid;
+    color: #2563eb;
+}
+
+/* Form Container */
+.form-container {
+    margin-bottom: 2rem;
+}
+
+.form-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    padding: 2rem;
+}
+
+.form-title {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 900;
+    font-size: 1.25rem;
+    color: #0f172a;
+    margin-bottom: 1.5rem;
+}
+
+.form-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #374151;
+    margin-bottom: 0.5rem;
+}
+
+.form-input,
+.form-textarea {
+    width: 100%;
+    height: 170px;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    transition: all 0.2s;
+}
+
+.password-field {
+    position: relative;
+    width: 100%;
+}
+
+.password-field .form-input {
+    padding-right: 3rem;
+}
+
+.password-toggle {
+    position: absolute;
+    right: 0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    border: 0;
+    background: transparent;
+    color: #64748b;
+    cursor: pointer;
+    padding: 0.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.password-toggle:hover {
+    color: #334155;
+}
+
+.password-icon-hide {
+    display: none;
+}
+
+.password-toggle.is-visible .password-icon-show {
+    display: none;
+}
+
+.password-toggle.is-visible .password-icon-hide {
+    display: inline;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+    outline: none;
+    box-shadow: 0px 0px 0px 3px #e9effd !important;
+    border-color: transparent !important;
+}
+
+.form-textarea {
+    resize: none;
+}
+
+.form-input-small {
+    width: 5.1rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    font-size: 0.875rem;
+}
+
+/* Stepper de "Días de visibilidad": [-] [ 30 ] [+] en cápsula */
+.dias-label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.875rem;
+    color: #1e2a5a;
+    margin-bottom: 0.4rem;
+}
+
+.dias-label-icon {
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.dias-stepper {
+    display: flex;
+    align-items: stretch;
+    align-self: flex-start;
+    width: 9.5rem;
+    background: #FCFCFE;
+    border: 1px solid #DDE3EF;
+    border-radius: 999px;
+    overflow: hidden;
+    box-shadow: 0 0px 10px #65879c2e
+}
+
+.dias-stepper-btn {
+    flex: 0 0 26%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: none;
+    background: #eef2fc;
+    color: #64748b;
+    cursor: pointer;
+    /* Mantener apretado no selecciona texto ni dispara zoom en mobile. */
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.15s ease, color 0.15s ease, opacity 0.15s ease, box-shadow 0.12s ease, transform 0.1s ease;
+}
+
+.dias-stepper-btn:first-of-type {
+    border-right: 1px solid #e2e8f5;
+    border-radius: 999px 0 0 999px;
+}
+
+.dias-stepper-btn:last-of-type {
+    border-left: 1px solid #e2e8f5;
+    border-radius: 0 999px 999px 0;
+}
+
+.dias-stepper-btn:hover {
+    background: #e4ebfa;
+    color: #1e2a5a;
+}
+
+/* 3D presionado: sombras difuminadas a los costados, siempre enfrentadas al
+   centro entre los dos botones. La parte clara usa un tono del propio color
+   del botón (#eef2fc) aclarado, no blanco puro. El translateY(1px) hace que
+   el botón realmente se hunda al apretarlo. Al ser inset, el radio del
+   botón las recorta y siguen la curva. */
+.dias-stepper-btn:first-of-type:active {
+    background: #d3ddf5;
+    box-shadow:
+        inset -6px 0 12px rgba(30, 42, 90, 0.32),
+        inset 3px 0 8px rgba(247, 249, 254, 0.9);
+}
+
+.dias-stepper-btn:last-of-type:active {
+    background: #d3ddf5;
+    box-shadow:
+        inset 6px 0 12px rgba(30, 42, 90, 0.32),
+        inset -3px 0 8px rgba(247, 249, 254, 0.9);
+}
+
+.dias-stepper-value {
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    padding: 0.45rem 0.25rem;
+    border: none;
+    outline: none;
+    background: #ffffff;
+    text-align: center;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+    color: #111A3A;
+    -moz-appearance: textfield;
+    appearance: textfield;
+}
+
+/* Quita las flechitas nativas del input number */
+.dias-stepper-value::-webkit-outer-spin-button,
+.dias-stepper-value::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.dias-stepper-value:disabled {
+    color: #94a3b8;
+    -webkit-text-fill-color: #94a3b8;
+    opacity: 1;
+}
+
+/* Deshabilitado: los botones no responden y se ven atenuados */
+.dias-stepper:has(input:disabled) .dias-stepper-btn {
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+.form-hint {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.75rem;
+    color: #64748b;
+    margin-top: 0.5rem;
+}
+
+.evento-fields {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+}
+
+@media (max-width: 768px) {
+    .evento-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+.media-upload-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.media-upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    border: 2px dashed #e5e7eb;
+    border-radius: 20px;
+    color: #64748b;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.media-upload-box:hover {
+    border-color: #d1d5db;
+}
+
+.media-upload-box.active {
+    border-color: #0f172a;
+    border-style: solid;
+    background-color: #f8fafc;
+}
+
+.uploading-indicator {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    max-width: 480px;
+    margin-top: 0.75rem;
+    padding: 0.5rem;
+    background: #ffffff;
+    border: 1px solid #eef2f7;
+    border-radius: 20px;
+    color: #334155;
+    font-family: 'Nunito', sans-serif;
+}
+
+.upload-pill {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 0.5rem 0.75rem;
+    background: #ffffff;
+    border: 2px dashed #d7dee8;
+    border-radius: 999px;
+}
+
+
+.upload-cloud {
+    flex: 0 0 auto;
+    width: 2.25rem;
+    height: 2.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.75rem;
+    background: #eef4ff;
+    color: #1e3a8a;
+}
+
+.upload-cloud svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+
+.upload-text {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #334155;
+}
+
+.upload-percent {
+    flex: 0 0 auto;
+    min-width: 3ch;
+    text-align: right;
+    font-size: 0.875rem;
+    font-weight: 800;
+    color: #0f172a;
+    font-variant-numeric: tabular-nums;
+}
+
+.btn-cancel-upload {
+    flex: 0 0 auto;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.55rem 1rem;
+    background-color: #fee2e2;
+    border: 1px solid #fecaca;
+    border-radius: 15px;
+    color: #dc2626;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.btn-cancel-upload svg {
+    width: 0.9rem;
+    height: 0.9rem;
+}
+
+.btn-cancel-upload:hover {
+    background-color: #fecaca;
+    color: #b91c1c;
+    border-color: #f87171;
+}
+
+@media (max-width: 480px) {
+    .uploading-indicator {
+        flex-wrap: wrap;
+        border-radius: 1.5rem;
+    }
+
+    .upload-pill {
+        flex: 1 1 100%;
+        border-radius: 1.25rem;
+    }
+
+    .btn-cancel-upload {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Galería de archivos del formulario: contenedor sutil, tarjetas con la
+   misma altura (8rem) y ancho según la proporción natural de cada archivo. */
+.media-preview {
+    margin-top: 1rem;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 1.25rem;
+    padding: 0.875rem;
+    font-family: 'Nunito', sans-serif;
+    position: relative;
+}
+
+/* Caja con scroll interno: altura fija, sin barra visible. Los dots viven
+   FUERA de esta caja (hermanos, no hijos), así el navegador los deja
+   totalmente fijos sin compensación por JS. */
+.media-scrollbox {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: flex-start;
+    max-height: 12.5rem;
+    overflow-x: hidden;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.media-scrollbox::-webkit-scrollbar {
+    display: none;
+}
+
+/* Puntitos indicadores: un dot por fila, solo existen si hay más de una.
+   El activo viaja hacia abajo con el scroll, con transición suave. */
+.media-dots {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.media-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 999px;
+    background: #cbd5e1;
+    opacity: 0.9;
+    transition: height 0.35s ease, width 0.35s ease, background-color 0.35s ease, opacity 0.35s ease;
+}
+
+.media-dot.active {
+    height: 20px;
+    width: 8px;
+    background: #2563eb;
+    opacity: 1;
+}
+
+.media-card {
+    position: relative;
+    height: 8rem;
+    flex: 0 1 auto;
+    min-width: 0;
+    border-radius: 1rem;
+    overflow: hidden;
+    background: #e2e8f0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+    container-type: inline-size;
+}
+
+/* Proporción real todavía desconocida (acaban de cargarse los metadatos).
+   Se oculta en vez de pintar el 4/3 provisional: en videos verticales ese
+   placeholder se veía como un salto a horizontal de un frame. */
+.media-card.is-measuring {
+    visibility: hidden;
+}
+
+.media-card img,
+.media-card video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Pastilla de tipo: icono + texto, se compacta a solo icono en tarjetas
+   angostas para no chocar con la X. */
+.media-badge {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    max-width: calc(100% - 56px);
+    background: rgba(15, 23, 42, 0.72);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 800;
+    line-height: 1;
+    padding: 5px 8px;
+    border-radius: 999px;
+    pointer-events: none;
+    white-space: nowrap;
+}
+
+.media-badge svg {
+    width: 12px;
+    height: 12px;
+    flex: 0 0 auto;
+}
+
+.media-badge-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* En tarjetas angostas (ej. video vertical) no entra el badge junto a la
+   X: se oculta completo en vez de dejarlo cortado por el borde. */
+@container (max-width: 120px) {
+    .media-badge {
+        display: none;
+    }
+}
+
+/* X de eliminar: siempre dentro de la tarjeta, fondo sólido y circular. */
+.media-remove {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 3;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #0f172aab;
+    backdrop-filter: blur(4px);
+    border: none;
+    color: #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    will-change: transform;
+}
+
+.media-remove svg {
+    width: 14px;
+    height: 14px;
+}
+
+.media-remove:hover {
+    background: #dc2626;
+}
+
+.media-remove:active {
+    transform: scale(0.92);
+}
+
+.media-remove:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+/* Reproducir/pausar del video: único control visible, centrado. */
+.media-play {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    z-index: 2;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, 0.68);
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    will-change: transform;
+}
+
+.media-play:hover {
+    background: rgba(15, 23, 42, 0.85);
+}
+
+.media-play:active {
+    transform: scale(0.94);
+}
+
+.media-play:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+    .media-scrollbox {
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: stretch;
+    }
+
+    .media-card {
+        width: 100%;
+        height: auto;
+        max-height: 18rem;
+    }
+}
+
+.form-buttons {
+    display: flex;
+    gap: 1rem;
+    /* padding-top: 1rem;
+    padding-bottom: 1rem; */
+    bottom: 0;
+    background: white;
+}
+
+.btn-secondary {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    padding: 0.75rem 1.5rem;
+    border: 1px solid #e5e7eb;
+    background: white;
+    border-radius: 15px;
+    color: #64748b;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-secondary:hover {
+    padding: 0.75rem 2.15rem;
+    background-color: #f9fafb;
+}
+
+.btn-primary {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background-color: #2563eb;
+    border: none;
+    border-radius: 15px;
+    color: white;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-primary:hover {
+    padding: 0.75rem 2.15rem;
+    background-color: #1d4ed8;
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Items List */
+.items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.users-accordion {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.users-accordion-section {
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.users-accordion-header {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 1.25rem;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.users-accordion-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.users-accordion-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.users-accordion-chevron {
+    transition: transform 0.2s;
+    color: #64748b;
+}
+
+.users-accordion-section.open .users-accordion-chevron {
+    transform: rotate(180deg);
+}
+
+.users-accordion-body {
+    display: grid;
+    grid-template-rows: 0fr;
+    margin-top: 0;
+    background: #e5e7eb;
+    border-radius: 20px;
+    padding: 0 1rem;
+    overflow: hidden;
+    transition: grid-template-rows 0.3s ease-in-out, margin-top 0.3s ease-in-out, padding-top 0.3s ease-in-out, padding-bottom 0.3s ease-in-out;
+}
+
+.users-accordion-section.open .users-accordion-body {
+    grid-template-rows: 1fr;
+    margin-top: 0.75rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.users-accordion-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-height: 0;
+}
+
+.users-row {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 1.25rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.users-row-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.users-row-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.users-row-meta {
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}
+
+.users-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.users-delete-btn {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.9rem;
+    border: 1px solid #e5e7eb;
+    background: white;
+    border-radius: 20px;
+    color: #0f172a;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.users-delete-btn:hover {
+    background-color: #ffebeb;
+    color: #ff0000;
+    border-color: #ffc9c9;
+}
+
+.users-delete-btn svg {
+    width: 18px;
+    height: 18px;
+}
+
+.users-clear-btn {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #e5e7eb;
+    background: white;
+    border-radius: 20px;
+    color: #0f172a;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.users-clear-btn:hover {
+    background-color: #fff7ed;
+    color: #c2410c;
+    border-color: #fed7aa;
+}
+
+.item-card {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: border-color 0.2s;
+}
+
+.item-card:hover {
+    border-color: #d1d5db;
+}
+
+.item-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex: 1;
+    min-width: 0;
+}
+
+.item-thumbnail {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.5rem;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.item-video-placeholder {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.5rem;
+    background-color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #cbd5e1;
+    flex-shrink: 0;
+}
+
+/* Skeletons */
+.skeleton {
+    background: linear-gradient(90deg, #e0e0e0 25%, #f5f5f5 50%, #e0e0e0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite linear;
+    display: inline-block;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: -200% 0;
+    }
+
+    100% {
+        background-position: 200% 0;
+    }
+}
+
+.skeleton-thumbnail {
+    width: 4rem;
+    height: 4rem;
+    border-radius: 0.5rem;
+    flex-shrink: 0;
+}
+
+.skeleton-title {
+    height: 1.25rem;
+    width: 60%;
+    max-width: 300px;
+    border-radius: 0.375rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.skeleton-meta {
+    height: 0.875rem;
+    width: 40%;
+    max-width: 200px;
+    border-radius: 0.25rem;
+    display: block;
+}
+
+.skeleton-action-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.5rem;
+    flex-shrink: 0;
+}
+
+.skeleton-user-title {
+    height: 1.125rem;
+    width: 35%;
+    max-width: 180px;
+    border-radius: 0.375rem;
+    margin-bottom: 0.375rem;
+    display: block;
+}
+
+.skeleton-user-meta {
+    height: 0.875rem;
+    width: 60%;
+    max-width: 320px;
+    border-radius: 0.25rem;
+    display: block;
+}
+
+.skeleton-user-action {
+    width: 6rem;
+    height: 2.25rem;
+    border-radius: 20px;
+    flex-shrink: 0;
+}
+
+.item-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.item-title {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #0f172a;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.item-meta {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #64748b;
+    margin-top: 0.25rem;
+}
+
+.item-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-left: 1rem;
+}
+
+.item-action-btn {
+    padding: 0.5rem;
+    border: none;
+    background: none;
+    border-radius: 0.5rem;
+    color: #94a3b8;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.item-action-btn:hover {
+    background-color: #f1f5f9;
+    color: #475569;
+}
+
+.item-action-btn.delete:hover {
+    background-color: #fef2f2;
+    color: #dc2626;
+}
+
+#itemsList .empty-state {
+    text-align: center;
+    padding: 4rem 1rem;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+}
+
+#itemsList .empty-state-text {
+    color: #64748b;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: none;
+    display: block;
+    visibility: hidden;
+}
+
+.modal-overlay.active {
+    display: block;
+    pointer-events: all;
+    visibility: visible;
+}
+
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0);
+    transition: background-color 0.3s ease;
+}
+
+.modal-overlay.active .modal-backdrop {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-container {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 1.5rem;
+    width: 28rem;
+    max-width: 90vw;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.form-modal-container {
+    width: 60rem;
+    max-width: 90vw;
+    max-height: 100vh;
+    height: 90vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#formContainer .modal-container.form-modal-container {
+    overflow: hidden;
+}
+
+#formContainer .form-card {
+    position: relative;
+    height: 100%;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+#formContainer .form-content {
+    overflow-y: auto;
+    flex: 1;
+    min-height: 0;
+    /* Padding extra arriba/izquierda para que el anillo de focus de 3px
+       (box-shadow: 0 0 0 3px) entre dentro del area de scroll. Sin esto el
+       contenedor recorta (overflow-y:auto implica overflow-x:auto) y el
+       sombra se ve cortada. Derecha 0.25rem para la scrollbar. */
+    padding: 4px 0.25rem 1rem 4px;
+    scrollbar-gutter: stable;
+}
+
+#formContainer .form-content::-webkit-scrollbar {
+    width: 10px;
+}
+
+#formContainer .form-content::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 999px;
+}
+
+#formContainer .form-content::-webkit-scrollbar-thumb {
+    background: #2563eb;
+    border-radius: 999px;
+    border: 2px solid #f1f5f9;
+}
+
+#formContainer .form-content::-webkit-scrollbar-thumb:hover {
+    background: #1d4ed8;
+}
+
+#formContainer .form-content {
+    scrollbar-color: #2563eb transparent;
+    scrollbar-width: thin;
+}
+
+/* Gestión de usuarios: misma cápsula y borde lavanda que el stepper de días */
+#usersCreateForm .form-input,
+#usersCreateForm .custom-select-trigger {
+    border-radius: 999px;
+    border-color: #e2e8f5;
+    background: #ffffff;
+}
+
+#usersCreateForm .form-input::placeholder {
+    color: #94a3b8;
+}
+
+.delete-modal-container {
+    width: 22rem;
+    max-width: 92vw;
+    top: auto;
+    left: auto;
+    transform: none;
+}
+
+/* ── Motor de modales (ModalHost): SOLO layout/centrado ────────────────
+   Lo visual de cada modal lo dan tus cards (.form-card,
+   .delete-modal-content, .form-modal-container). No usa ModalStyles.css */
+.modal-backdrop.host-backdrop {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px;
+    box-sizing: border-box;
+    background-color: rgba(0, 0, 0, 0.6);
+    overscroll-behavior: contain;
+}
+
+.modal-backdrop.host-backdrop.no-backdrop {
+    background-color: transparent;
+}
+
+/* Clases que el motor escribe al posicionar una modal absoluta junto al
+   botón de origen (antes vivían en el scoped de la demo; sin esto el
+   backdrop pierde el flex y el cálculo termina en 0,0). */
+.modal-backdrop.modal-justify-left {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.modal-backdrop.modal-justify-right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.modal-backdrop.modal-align-top {
+    display: flex;
+    align-items: flex-start;
+}
+
+.modal-backdrop.modal-align-bottom {
+    display: flex;
+    align-items: flex-end;
+}
+
+.modal-window-container.modal-position-absolute {
+    position: sticky;
+}
+
+/* El modo absolute reemplaza las clases del backdrop (saca .host-backdrop):
+   sin esto el fondo cae al transparente base y "se va" al segundo. */
+.modal-backdrop.modal-justify-left,
+.modal-backdrop.modal-justify-right,
+.modal-backdrop.modal-align-top,
+.modal-backdrop.modal-align-bottom {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.host-backdrop .modal-window-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.host-backdrop .modal-window {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc(100% - 48px);
+    max-width: 600px;
+    max-height: 80vh;
+    box-sizing: border-box;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.host-backdrop .modal-window.no-styles {
+    background: transparent;
+}
+
+.host-backdrop .modal-window>.form-card {
+    width: 100%;
+}
+
+.host-backdrop .modal-window.mini {
+    max-width: 240px;
+}
+
+/* Cuenta: tamaño fijo en desktop; completa solo en móvil (ver media query). */
+.host-backdrop .modal-window.cuenta {
+    width: 28rem;
+    max-width: calc(100vw - 48px);
+    height: auto;
+    max-height: calc(100vh - 48px);
+    max-height: calc(100dvh - 48px);
+    box-sizing: border-box;
+    background: white;
+    border-radius: 1.5rem;
+    overflow: auto;
+    overscroll-behavior: contain;
+}
+
+.host-backdrop .modal-window.increased {
+    max-width: 1200px;
+    height: calc(100% - 48px);
+}
+
+.delete-modal-content {
+    padding: 2.25rem 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+}
+
+.delete-modal-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 999px;
+    background: #fee2e2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ef4444;
+    margin-bottom: 0.25rem;
+}
+
+.delete-modal-title {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 900;
+    font-size: 1.75rem;
+    color: #0f172a;
+    margin: 0;
+}
+
+.delete-modal-subtitle {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: #64748b;
+    margin: 0;
+}
+
+.delete-modal-buttons {
+    width: 95%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1.25rem;
+}
+
+.delete-btn-cancel,
+.delete-btn-confirm {
+    border: none;
+    border-radius: 1rem;
+    padding: 0.9rem 1.25rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.delete-btn-cancel {
+    color: #0f172a;
+}
+
+.delete-btn-confirm {
+    background: #ef4444;
+    color: #ffffff;
+}
+
+/* Efecto glass estilo iOS (.variant-glass, origen: stepbro Tasks).
+   Reflejo construido con box-shadows: luz superior, brillos a los
+   costados y profundidad abajo + gloss interno en :before. */
+.variant-glass {
+    position: relative;
+    box-shadow:
+        inset 1.5px 0 #8f8f8f73,
+        inset -1.5px 0 #8f8f8f73,
+        inset 0 -1px #0f172a0d,
+        inset 0 -8px 12px -10px #0f172a1a
+}
+
+.variant-glass:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.12) 42%, transparent 62%);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.variant-glass>*:not(md-ripple) {
+    position: relative;
+    z-index: 2;
+}
+
+/* Close Button */
+.modal-close-btn {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    z-index: 10;
+    width: 2.5rem;
+    height: 2.5rem;
+    background-color: #f3f4f6;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    will-change: transform;
+}
+
+.modal-close-btn:hover {
+    background-color: #e5e7eb;
+    border-radius: 14px;
+}
+
+.modal-close-btn svg {
+    color: #0f172a;
+}
+
+/* Content */
+.modal-content {
+    padding: 2rem;
+    width: 100%;
+    opacity: 1;
+    margin: auto;
+}
+
+/* Header */
+.modal-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.modal-icon-wrapper {
+    width: 4rem;
+    height: 4rem;
+    background-color: #dbeafe;
+    border-radius: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.modal-icon-wrapper svg {
+    color: #2563eb;
+}
+
+.modal-title {
+    font-family: "Bricolage Grotesque", sans-serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #0f172a;
+    margin: 0;
+}
+
+.modal-subtitle {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
+    color: #64748b;
+    margin: 0.25rem 0 0 0;
+}
+
+/* Form */
+.modal-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.form-label {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    color: #334155;
+    margin-bottom: 0.5rem;
+}
+
+.form-label svg {
+    color: #334155;
+}
+
+.form-input-readonly {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    color: #475569;
+    cursor: not-allowed;
+}
+
+.form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    font-size: 1rem;
+    transition: all 0.2s;
+    height: 3rem;
+}
+
+.form-hint {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    margin: 0.375rem 0 0 0;
+}
+
+/* Buttons */
+.modal-buttons {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.btn-cancel,
+.btn-save {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    flex: 1;
+    padding: 0.75rem 1.5rem;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    /* El texto nunca se parte en dos líneas. Al aparecer el spinner el botón
+       necesita un poco más de ancho y "Guardar cambios" se wrapaba: el botón
+       crecía de alto, .modal-buttons estiraba también a Cancelar y el modal
+       ganaba altura hasta hacer aparecer el scrollbar.
+       nowrap + min-height dejan ambos botones con un tamaño fijo. */
+    white-space: nowrap;
+    min-height: 2.75rem;
+}
+
+/* Con nowrap los dos botones tienen ancho fijo por texto: en pantallas
+   estrechas hay que ajustar padding y tipografía para que no desborden. */
+@media (max-width: 480px) {
+    .modal-buttons .btn-cancel,
+    .modal-buttons .btn-save {
+        padding: 0.7rem 0.75rem;
+        font-size: 0.8rem;
+        gap: 0.35rem;
+        min-height: 2.5rem;
+    }
+}
+
+.btn-cancel {
+    background: white;
+    border: 1px solid #e5e7eb;
+    color: #475569;
+}
+
+.btn-cancel:hover {
+    padding: 0.75rem 2.15rem;
+    background-color: #f9fafb;
+}
+
+.btn-save {
+    background-color: #2563eb;
+    color: white;
+}
+
+.btn-save:hover {
+    padding: 0.75rem 2.15rem;
+    background-color: #1d4ed8;
+}
+
+.btn-save:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Spinner animation: usa mm-spin. Este bloque definiia un `@keyframes spin`
+   SIN `to` (solo from rotate(0deg)), y como era el ultimo del cascade le
+   ganaba a las definiciones completas de las otras hojas: la interpolacion
+   iba de rotate(0) a rotate(0) y el spinner se quedaba quieto. */
+.spinner {
+    animation: mm-spin 0.9s linear infinite;
+}
+
+.mobile-top-nav,
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .content-wrapper {
+        padding-top: 7rem;
+        padding-bottom: 6.25rem;
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+.mobile-bottom-nav {
+    /* valores del glass */
+    --size: 48px;
+    --rim-k: .021;
+    --rim-side: .21;   /* opacidad del borde a los costados */
+    --rim-top: .042;   /* opacidad del borde arriba y abajo */
+    --glass-bg: rgba(249, 249, 249, .34);
+    --spec-in: rgba(255, 255, 255, .55);
+    --rim-w: calc(var(--size) * var(--rim-k));
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5rem;
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    top: 16px;
+    bottom: auto;
+    isolation: isolate;
+    backdrop-filter: blur(5px);
+    background: var(--glass-bg);
+    box-shadow: inset 0 0 1.5px .5px var(--spec-in), 0 0 16px #00000014;
+    border-radius: 50px;
+    z-index: 40;
+    padding: 4px;
+}
+
+/* borde estilo iOS 27 */
+.mobile-bottom-nav::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: var(--rim-w) solid transparent;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+        rgba(0, 0, 0, var(--rim-side)) 0,
+        rgba(0, 0, 0, var(--rim-top)) 28px,
+        rgba(0, 0, 0, var(--rim-top)) calc(100% - 28px),
+        rgba(0, 0, 0, var(--rim-side)) 100%) border-box;
+    -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0) border-box;
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0) border-box;
+    mask-composite: exclude;
+}
+
+    .mobile-bottom-nav.two-columns {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .mobile-bottom-nav.three-columns {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
+    .mobile-bottom-item {
+        border: solid 1px transparent;
+        background: transparent;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        padding: 0.75rem 0.5rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        /* color: #64748b; */
+        cursor: pointer;
+        border-radius: 50px;
+        transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+
+    .mobile-bottom-item.active {
+        background: rgba(118,118,128,.14);
+        color: #2563eb;
+        border: solid 1px #0000000d;
+    }
+
+    .mobile-bottom-item.mobile-bottom-logout:hover {
+        background: rgb(253 0 0 / 12%);
+        /* box-shadow: 1px 1px 1px 0px rgb(255 124 124 / 60%) inset, -1px -1px 1px 0px rgba(var(--neutral-background), 0.60) inset, 0px 0px 16px 0px rgba(255, 0, 0, 0.26); */
+        border: solid 1px #ff00000d; 
+        color: #ff0000;
+    }
+
+.mobile-top-nav {
+    /* valores del glass */
+    --size: 48px;
+    --rim-k: .021;
+    --rim-side: .21;   /* opacidad del borde a los costados */
+    --rim-top: .042;   /* opacidad del borde arriba y abajo */
+    --glass-bg: rgba(249, 249, 249, .34);
+    --spec-in: rgba(255, 255, 255, .55);
+    --rim-w: calc(var(--size) * var(--rim-k));
+
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0.5rem;
+    position: fixed;
+    left: 16px;
+    right: 16px;
+    bottom: 16px;
+    top: auto;
+    isolation: isolate;
+    backdrop-filter: blur(5px);
+    background: var(--glass-bg);
+    box-shadow: inset 0 0 1.5px .5px var(--spec-in), 0 0 16px #00000014;
+    border-radius: 50px;
+    z-index: 40;
+    padding: 4px;
+}
+
+/* borde estilo iOS 27 */
+.mobile-top-nav::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    border: var(--rim-w) solid transparent;
+    pointer-events: none;
+    background: linear-gradient(90deg,
+        rgba(0, 0, 0, var(--rim-side)) 0,
+        rgba(0, 0, 0, var(--rim-top)) 28px,
+        rgba(0, 0, 0, var(--rim-top)) calc(100% - 28px),
+        rgba(0, 0, 0, var(--rim-side)) 100%) border-box;
+    -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0) border-box;
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0) border-box;
+    mask-composite: exclude;
+}
+
+    .mobile-top-item {
+        border: none;
+        background: transparent;
+        text-decoration: none;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 0.25rem;
+        padding: 0.75rem 0.5rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        cursor: pointer;
+        border-radius: 50px;
+        color: inherit;
+        transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    .mobile-top-item:visited {
+        color: inherit;
+    }
+
+    .mobile-top-item.active {
+        background: rgba(118,118,128,.14);
+        color: #2563eb;
+        border: solid 1px #0000000d;
+    }
+
+    .mobile-nav-icon {
+        flex-shrink: 0;
+        width: 22px;
+        height: 22px;
+    }
+
+    #accountModal .modal-container {
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: calc(100% - 48px);
+        max-width: 520px;
+        height: auto;
+        max-height: 80vh;
+        border-radius: 1.5rem;
+        overflow: hidden;
+        display: block;
+    }
+
+    #accountModal .modal-content {
+        width: 100%;
+        max-width: none;
+        max-height: 80vh;
+        overflow-y: auto;
+    }
+
+    #accountModal .modal-backdrop {
+        transition: none;
+    }
+
+    /* Cuenta en el motor GSAP: completa solo en móvil. */
+    .host-backdrop .modal-window.cuenta {
+        width: 100vw;
+        max-width: none;
+        height: 100vh;
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+    }
+
+    .modal-backdrop:has(.modal-window.cuenta) {
+        padding: 0;
+    }
+
+    #formContainer .modal-container.form-modal-container {
+        top: 0;
+        left: 0;
+        width: 100vw;
+        max-width: none;
+        height: 100dvh;
+        transform: none;
+        border-radius: 0;
+        overflow: hidden;
+    }
+
+    #formContainer .form-card {
+        border-radius: 0;
+        border: none;
+        min-height: 100dvh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+
+    #formContainer .form-content {
+        overflow-y: auto;
+        flex: 1;
+        padding-right: 0.25rem;
+        min-height: 0;
+        padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+    }
+
+    #formContainer .form-content::-webkit-scrollbar {
+        width: 10px;
+    }
+
+    #formContainer .form-content::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 999px;
+    }
+
+    #formContainer .form-content::-webkit-scrollbar-thumb {
+        background: #2563eb;
+        border-radius: 999px;
+        border: 2px solid #f1f5f9;
+    }
+
+    #formContainer .form-content::-webkit-scrollbar-thumb:hover {
+        background: #1d4ed8;
+    }
+
+    #formContainer .form-content {
+        scrollbar-color: #2563eb #f1f5f9;
+        scrollbar-width: thin;
+    }
+
+    .modal-backdrop.host-backdrop {
+        padding: 0;
+    }
+
+    /* Solo el form (increased) va a pantalla completa en móvil, como tu
+       #formContainer. Cuenta/mini/default conservan sus topes. */
+    .host-backdrop .modal-window.increased {
+        width: 100%;
+        max-width: none;
+        max-height: none;
+    }
+}
+
+/* ========================================
+   BOTÓN SCROLL TO TOP
+   ======================================== */
+
+.scroll-to-top {
+    position: fixed;
+    bottom: 46px;
+    right: -60px;
+    /* Oculto fuera de la pantalla */
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(to bottom right, #1d4ed8, #3b82f6);
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    opacity: 0;
+}
+
+.scroll-to-top.show {
+    right: 30px;
+    opacity: 1;
+}
+
+.scroll-to-top:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.scroll-to-top:active {
+    transform: translateY(-1px);
+}
+
+.scroll-to-top svg {
+    width: 24px;
+    height: 24px;
+    stroke: white;
+    stroke-width: 2.5;
+}
+
+/* Responsive para el botón */
+@media (max-width: 480px) {
+    .scroll-to-top {
+        width: 45px;
+        height: 45px;
+        bottom: 111px;
+    }
+
+    .scroll-to-top.show {
+        right: 17px;
+    }
+
+    .scroll-to-top svg {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* Custom Select styles */
+.custom-select-wrapper {
+    position: relative;
+    user-select: none;
+    width: 100%;
+}
+
+.custom-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    font-size: 0.875rem;
+    background: white;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.custom-select-wrapper.active .custom-select-trigger {
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.custom-select-arrow {
+    transition: transform 0.2s ease;
+    color: #64748b;
+}
+
+.custom-select-wrapper.active .custom-select-arrow {
+    transform: rotate(180deg);
+}
+
+.custom-select-options {
+    position: absolute;
+    padding: 4px;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 20px;
+    margin-top: 0;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    z-index: 1000;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transform: scaleY(0);
+    transform-origin: top center;
+}
+
+.custom-select-option {
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    color: #374151;
+    cursor: pointer;
+    border-radius: 16px;
+    transition: background 0.15s ease, color 0.15s ease, border-radius 0.15s ease;
+}
+
+.custom-select-option:hover {
+    background: #f3f4f6;
+    color: #2563eb;
+    border-radius: 16px;
+}
+
+.custom-select-option.selected {
+    background: #eff6ff;
+    color: #2563eb;
+    font-weight: 600;
+    border-radius: 16px;
+}
+
+/* Confirmación de borrado en ModalHost: MISMO tamaño que el
+   .delete-modal-container legacy (22rem / 92vw). No tocar.
+   Sin .host-backdrop a propósito: en modo absolute el motor quita esa
+   clase del backdrop y la regla debe seguir aplicando. */
+.modal-backdrop .modal-window.delete-confirm {
+    width: 22rem;
+    max-width: 92vw;
+    box-sizing: border-box;
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+/* Campo de fecha. El input es el único elemento visible y usa la clase
+   .form-input del panel, así que comparte tipografía, color y bordes con el
+   resto de los campos (incluido inputHora). Solo se le agrega el cursor de
+   pointer y el espacio a la derecha para el ícono. */
+.fecha-field {
+    position: relative;
+}
+
+.fecha-input {
+    cursor: pointer;
+    padding-right: 2.75rem;
+}
+
+.fecha-input::placeholder {
+    color: #94a3b8;
+}
+
+.fecha-icon {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
+}
+
+/* Campo de hora: mismo criterio que el de fecha, input único y visible. */
+.hora-field {
+    position: relative;
+}
+
+.hora-input {
+    cursor: pointer;
+    padding-right: 2.75rem;
+}
+
+.hora-input::placeholder {
+    color: #94a3b8;
+}
+
+.hora-field-icon {
+    position: absolute;
+    top: 50%;
+    right: 1rem;
+    transform: translateY(-50%);
+    color: #64748b;
+    pointer-events: none;
+}
+
+/* ═══ Dial de hora (inputHora) ═════════════════════════════════════════════
+   Tamaño del diseño: 400 x 452 con radio 48. La geometría del dial (radios de
+   cara, ticks, números y manecilla) viene de dial-wrapper.vue; el CSS lo
+   definía el componente original del que solo tengo el HTML.
+   ═══════════════════════════════════════════════════════════════════════════ */
+.modal-backdrop .modal-window.hora,
+.host-backdrop .modal-window.hora {
+    width: 400px;
+    min-height: 452px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 48px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.hora-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+    outline: none;
+}
+
+/* Los estilos del dial replican los del .time-picker original (scope
+   d252ab34 de stepbro). Valores de layout copiados tal cual: font-size 44px,
+   padding 10/18, radius 18, dial 280x280, ticks 1/1.5, ring .32, etc.
+   Los colores sí están mapeados a la paleta del panel (el tema original es
+   light-black con primary negro; el diseño usa azul). */
+.time-picker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 8px 4px;
+    user-select: none;
+}
+
+/* Ojo: todo el bloque del dial va prefijado con .time-picker. Estas clases
+   (.header, .dial, .colon...) son genéricas y panel.css se empaqueta global:
+   sin el prefijo, el .header de acá pisaba el header del home y le metía
+   display:flex, que junto al margin:0 auto del contenedor centraba el navbar. */
+.time-picker .header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.time-picker .time-chip {
+    all: unset;
+    cursor: pointer;
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 10px 18px;
+    border-radius: 18px;
+    color: #475569;
+    background: #f1f5f9;
+    transition: background 0.22s, color 0.22s;
+    font-variant-numeric: tabular-nums;
+    min-width: 72px;
+    text-align: center;
+}
+
+.time-picker .time-chip:hover {
+    background: #e2e8f0;
+}
+
+.time-picker .time-chip.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+.time-picker .colon {
+    font-size: 44px;
+    color: #475569;
+    font-weight: 400;
+    line-height: 1;
+    padding: 0 2px;
+}
+
+.time-picker .dial-wrapper {
+    width: 280px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.time-picker .dial {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    touch-action: none;
+    cursor: grab;
+}
+
+/* Arrastre en curso: el cursor pasa a agarrando y la manecilla sigue al
+   puntero sin transición (si no, la manecilla queda atrás del dedo). */
+.time-picker .dial.dragging {
+    cursor: grabbing;
+}
+
+.dial .hand-group.dragging {
+    transition: none;
+}
+
+.dial .hand-group.dragging .hand-line,
+.dial .hand-group.dragging .hand-tip,
+.dial .hand-group.dragging .floating-minute {
+    transition: none;
+}
+
+/* Valor que se dibuja dentro de la punta mientras se arrastra. */
+.dial .floating-minute {
+    text-anchor: middle;
+    dominant-baseline: central;
+    font-size: 11px;
+    font-weight: 600;
+    fill: #ffffff;
+    pointer-events: none;
+    font-family: inherit;
+    font-variant-numeric: tabular-nums;
+    /* Contrarrota con la MISMA curva que .hand-group (el <text> rota
+       -handAngle y el grupo +handAngle): al transicionar idéntico, ambos
+       giros se cancelan en todo momento y la etiqueta nunca queda torcida. */
+    transition: transform 0.62s cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+.dial .face {
+    fill: #f1f5f9;
+}
+
+.dial .ticks .tick {
+    stroke: #5c6877;
+    stroke-width: 1;
+    opacity: 0.6;
+}
+
+.dial .ticks .tick.hour {
+    stroke-width: 1.5;
+    opacity: 1;
+}
+
+/* Zona táctil invisible: el <text> solo no es cómodo de clickear. */
+.dial .num-hit {
+    fill: transparent;
+    cursor: pointer;
+}
+
+/* Los números del dial: Nunito es más fina que la tipografía del original, así
+   que se suben tamaño y peso para que se lean igual. Los dos anillos se
+   muestran a la vez; lo que marca el valor elegido es la punta y la negrita. */
+.dial .num {
+    text-anchor: middle;
+    dominant-baseline: central;
+    font-weight: 600;
+    fill: #1e293b;
+    font-family: inherit;
+    /* Ojo: acá NO va opacity en el transition. Estaba y peleaba con la
+       animación de entrada de GSAP (dejaba la mitad del reloj invisible). */
+    transition: fill 0.2s, font-weight 0.2s;
+    /* Y tampoco `transform-box: fill-box`: GSAP calcula el origen del scale en
+       coordenadas del viewBox y con fill-box el navegador lo reinterpreta
+       contra la caja del número, así que se desplazaba al escalar. */
+    pointer-events: none;
+}
+
+.dial .num-hour {
+    font-size: 15px;
+}
+
+.dial .num-minute {
+    font-size: 12px;
+    fill: #475569;
+}
+
+.dial .num.selected {
+    fill: #2563eb;
+    font-weight: 700;
+}
+
+.dial .hand-group {
+    transform-origin: 120px 120px;
+    transition: transform 0.62s cubic-bezier(0.34, 1.45, 0.5, 1);
+}
+
+.dial .hand-line {
+    stroke: #2563eb;
+    stroke-width: 2;
+    stroke-linecap: round;
+    /* y2 es el largo de la manecilla: se anima al cambiar de anillo. */
+    transition: y2 0.36s ease;
+}
+
+.dial .hand-tip {
+    fill: #2563eb;
+    transition: cy 0.36s ease, r 0.28s ease;
+}
+
+.dial .center-dot {
+    fill: #2563eb;
+}
+
+.time-picker .period-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.time-picker .period-chip {
+    all: unset;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 1;
+    padding: 12px 22px;
+    border-radius: 16px;
+    color: #475569;
+    background: #f1f5f9;
+    transition: background 0.22s, color 0.22s;
+    text-align: center;
+    min-width: 48px;
+}
+
+.time-picker .period-chip:hover {
+    background: #e2e8f0;
+}
+
+.time-picker .period-chip.active {
+    background: #2563eb;
+    color: #ffffff;
+}
+
+/* ═══ Calendario (inputFecha) ══════════════════════════════════════════════
+   Tamaño del diseño: 400 x 370.15 con radio 32. ModalHost aplica la clase
+   'calendario' sobre .modal-window, así que la medida va acá. */
+.modal-backdrop .modal-window.calendario,
+.host-backdrop .modal-window.calendario {
+    width: 400px;
+    /* min-height, no height fija: 6 filas de 53.15px (318.9) + padding 12 + el
+       título y la fila de los días de la semana no entran en 370.15. Con alto
+       fijo la última fila quedaría cortada, así que la ventana crece a lo que
+       necesita respetando 370.15 como mínimo. */
+    min-height: 370.15px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100dvh - 32px);
+    box-sizing: border-box;
+    background: #ffffff;
+    border-radius: 32px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+}
+
+.cal-content {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+    font-family: 'Nunito', sans-serif;
+    outline: none;
+    /* Una sola fuente de verdad para la geometría: la columna, el ancho total
+       de las 7 columnas, y por lo tanto el margen que queda a cada lado. El
+       header se limita a ese mismo ancho para que título y flechas queden
+       alineados con la fila de días y con la grilla. */
+    --cal-col: 53.15px;
+    --cal-track: 372.05px;
+    /* (ancho útil - track) / 2 = (376 - 372.05) / 2 */
+    --cal-gutter: 1.975px;
+}
+
+/* Header: título + flechas. Se angosta al ancho de las 7 columnas para que sus
+   bordes izquierdo y derecho coincidan con .cal-week y .cal-grid. */
+.cal-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: var(--cal-track);
+    margin-inline: auto;
+    padding-inline: var(--cal-gutter);
+}
+
+.cal-title {
+    margin: 0;
+    font-size: 1.125rem;
+    font-weight: 800;
+    color: #0f172a;
+    letter-spacing: -0.01em;
+}
+
+.cal-nav {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.cal-nav-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #0f172a;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.cal-nav-btn:hover {
+    background: #f1f5f9;
+}
+
+/* Fila de días de la semana. Compacta a propósito: las celdas del calendario
+   miden 53.15px y 6 filas ya consumen casi todo el alto de la ventana. */
+.cal-week {
+    display: grid;
+    grid-template-columns: repeat(7, var(--cal-col));
+    justify-content: center;
+    margin-top: 6px;
+    flex: 0 0 auto;
+}
+
+.cal-weekday {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    color: #64748b;
+}
+
+/* Rejilla de días: 6 filas x 7 columnas de 53.15px exactas (las del diseño).
+   gap 0 porque 7 x 53.15 = 372.05 y el ancho útil con padding 12 es de 376:
+   con cualquier gap la fila se pasa. Se centra con justify-content. */
+.cal-grid {
+    display: grid;
+    grid-template-columns: repeat(7, var(--cal-col));
+    grid-auto-rows: 53.15px;
+    justify-content: center;
+    gap: 0;
+    flex: 0 0 auto;
+}
+
+.cal-day {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 16px;
+    background: transparent;
+    color: #0f172a;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 125ms,color 125ms,font-size .2s ease-in-out,font-weight .2s ease-in-out;
+    will-change: transform;
+}
+
+.cal-day:hover:not(.is-disabled) {
+    background: #f1f5f9;
+    font-weight: 700;
+
+}
+
+/* Medida de la pastilla de estado (hoy / elegido / hover) del diseño. */
+.cal-day.is-today,
+.cal-day.is-selected,
+.cal-day:hover:not(.is-disabled) {
+    width: 53.15px;
+    height: 53.15px;
+}
+
+/* Días del mes vecino: se muestran apagados para no romper la retícula */
+.cal-day.is-outside {
+    color: #cbd5e1;
+}
+
+.cal-day.is-today {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+.cal-day.is-selected {
+    background: #2563eb;
+    color: #ffffff;
+    border-radius: 19px;
+    font-weight: 800;
+    font-size: 20px;
+}
+
+.cal-day.is-selected:hover {
+    background: #1d4ed8;
+}
+
+.cal-day.is-disabled {
+    color: #e2e8f0;
+    cursor: not-allowed;
+}
+
+/* Form crear/editar en ModalHost: MISMAS medidas que el
+   .form-modal-container legacy (60rem / 90vw / 90vh; mobile 100dvh
+   full-bleed). No tocar. */
+.host-backdrop .modal-window.form-panel {
+    width: 60rem;
+    max-width: 90vw;
+    height: 90vh;
+    max-height: 100vh;
+    box-sizing: border-box;
+    background: white;
+    border-radius: 1.5rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.host-backdrop .modal-window.form-panel>#formContainer {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+@media (max-width: 768px) {
+    .host-backdrop .modal-window.form-panel {
+        /* 100vw (no 100%: el container se encoge al contenido y el % heredaba eso) */
+        width: 100vw;
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
+        border-radius: 0;
+    }
+}
+
+/* Toolbar + editor TipTap (mismo look que la barra Quill anterior) */
+.tiptap-toolbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    padding: 0.5rem;
+    background: #f6f6f685;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem 0.75rem 0 0;
+}
+
+.tiptap-toolbar button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2rem;
+    height: 2rem;
+    padding: 0 0.4rem;
+    border: none;
+    border-radius: 0.7rem;
+    background: transparent;
+    color: #475569;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: 0.2s ease-in-out;
+}
+
+.tiptap-toolbar button:hover {
+    background-color: #eaeaeb;
+    color: #1d1e20fa;
+}
+
+.tiptap-toolbar button.active {
+    background-color: #0f16240d;
+    color: #2563eb;
+}
+
+.tiptap-sep {
+    width: 1px;
+    height: 1.5rem;
+    background: #e5e7eb;
+    margin: 0 0.25rem;
+    flex-shrink: 0;
+}
+
+.tiptap-toolbar button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.tiptap-toolbar button:disabled:hover {
+    background-color: transparent;
+    color: #475569;
+}
+
+.tiptap-select {
+    border: 1px solid transparent;
+    border-radius: 0.5rem;
+    background: transparent;
+    color: #475569;
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.3rem 0.25rem;
+    cursor: pointer;
+    max-width: 7.5rem;
+}
+
+.tiptap-select:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+.tiptap-zoom {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #475569;
+    min-width: 3rem;
+    text-align: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+button.tiptap-zoom:hover {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+/* Wrappers + popups estilo TipTap */
+.tip-wrap {
+    position: relative;
+    display: inline-flex;
+}
+
+.tip-pop {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 50%;
+    z-index: 60;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 11rem;
+    padding: 0.4rem;
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.9rem;
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.22), 0 4px 8px -4px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    transform: translate(-50%, -6px) scale(0.96);
+    transform-origin: top center;
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.18s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+.tip-pop.open {
+    opacity: 1;
+    transform: translate(-50%, 0) scale(1);
+    pointer-events: auto;
+}
+
+.tip-pop button {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    width: 100%;
+    padding: 0.5rem 0.6rem;
+    border: none;
+    border-radius: 0.6rem;
+    background: transparent;
+    color: #334155;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s ease-in-out;
+}
+
+.tip-pop button:hover {
+    background-color: #f1f5f9;
+}
+
+.tip-pop button.active {
+    background-color: #eef2f7;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.tip-chev {
+    margin-left: 2px;
+    color: #94a3b8;
+}
+
+.tip-pop.tip-colors {
+    flex-direction: row;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding: 0.6rem 0.7rem;
+    border-radius: 1rem;
+}
+
+.tip-pop.tip-colors button {
+    min-width: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+    padding: 0;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: var(--hl, transparent);
+    border: 2px solid rgba(15, 23, 42, 0.12);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tip-pop.tip-colors button:hover {
+    background: var(--hl);
+    transform: scale(1.12);
+}
+
+.tip-pop.tip-colors button.active {
+    background: var(--hl, transparent);
+    box-shadow: 0 0 0 2px white, 0 0 0 4px #2563eb;
+}
+
+.tip-pop.tip-colors button.tip-none {
+    background: transparent;
+    border: none;
+    color: #64748b;
+}
+
+.tip-pop.tip-colors button.tip-none:hover {
+    background: #f1f5f9;
+    transform: none;
+}
+
+.tip-h {
+    font-weight: 700;
+    color: #94a3b8;
+    min-width: 1.4rem;
+}
+
+.tip-pop button.active .tip-h {
+    color: #2563eb;
+}
+
+.tip-pop.tip-zoompop {
+    min-width: 12rem;
+}
+
+.tip-pop.tip-linkpop {
+    min-width: 14rem;
+}
+
+.tip-linkrow {
+    display: flex;
+    gap: 0.4rem;
+}
+
+.tip-linkrow button {
+    justify-content: center;
+}
+
+.tip-linkrow [data-link-apply] {
+    background-color: #2563eb;
+    color: white;
+    font-weight: 700;
+}
+
+.tip-linkrow [data-link-apply]:hover {
+    background-color: #1d4ed8;
+    color: white;
+}
+
+.tip-zoominput {
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 0.25rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.7rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #0f172a;
+    text-align: center;
+    outline: none;
+}
+
+.tip-zoominput:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* Render de task lists */
+.tiptap-editor ul[data-type="taskList"] {
+    list-style: none;
+    padding-left: 0;
+    margin: 0.5rem 0;
+}
+
+.tiptap-editor ul[data-type="taskList"] li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 0.25rem 0;
+}
+
+.tiptap-editor ul[data-type="taskList"] li>label {
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+}
+
+.tiptap-editor ul[data-type="taskList"] li>div {
+    flex: 1;
+    min-width: 0;
+}
+
+#richEditor {
+    border: 1px solid #e5e7eb;
+    border-top: none;
+    border-radius: 0 0 0.75rem 0.75rem;
+    background: white;
+}
+
+#richEditor .tiptap-editor.ProseMirror {
+    min-height: 120px;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    outline: none;
+}
+
+.rich-editor-wrapper:focus-within .tiptap-toolbar,
+.rich-editor-wrapper:focus-within #richEditor {
+    border-color: #2563eb;
+}

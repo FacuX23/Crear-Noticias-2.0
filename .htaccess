@@ -1,0 +1,30 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /Crear-Noticias-2.0/
+
+    # Desactivar el listado automático de directorios
+    DirectoryIndex disabled
+    Options -Indexes
+
+    # ─── Assets compilados de Vite: redirigir /assets/ → /dist/assets/ ───
+    RewriteRule ^assets/(.*)$ dist/assets/$1 [L]
+
+    # ─── La raíz del sitio → servir dist/index.html ───
+    RewriteRule ^$ dist/index.html [L]
+
+    # Si el archivo o directorio existe, servirlo directamente
+    # (esto deja pasar /api/*.php, /dist/*, etc.)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+
+    # Cualquier otra ruta (Vue Router) → dist/index.html
+    RewriteRule ^(.*)$ dist/index.html [L]
+</IfModule>
+
+# ─── El index.html (entry point) nunca se cachea: así el navegador siempre
+# ve los nombres nuevos de los assets compilados y no prueba JS viejo ───
+<FilesMatch "^index\.html$">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "no-cache, no-store, must-revalidate"
+    </IfModule>
+</FilesMatch>
