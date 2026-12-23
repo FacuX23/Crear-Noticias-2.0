@@ -7,7 +7,7 @@ import { initNavIndicator } from './nav-indicator.js'
 
 onMounted(() => {
   initPanel()
-  initNavIndicator() 
+  initNavIndicator()
 })
 </script>
 

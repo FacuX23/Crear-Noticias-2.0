@@ -16,17 +16,33 @@ export function initNavIndicator() {
 
         const items = () => [...nav.querySelectorAll('.mobile-top-item, .mobile-bottom-item')];
 
+        let placed = false; // ¿la pastilla ya tiene una posición válida en este nav?
+
         function place() {
             const sel = items().find((el) => el.classList.contains('active') && el.offsetWidth > 0);
             if (!sel) {
+                // Este nav no tiene botón activo: ocultar y olvidar la posición
                 ind.style.opacity = '0';
+                placed = false;
                 return;
             }
+            const set = () => {
+                ind.style.setProperty('--x', sel.offsetLeft + 'px');
+                ind.style.setProperty('--w', sel.offsetWidth + 'px');
+                ind.style.setProperty('--y', sel.offsetTop + 'px');
+                ind.style.setProperty('--h', sel.offsetHeight + 'px');
+            };
+            if (!placed) {
+                // Primera vez (o vuelve de estar oculta): aparecer YA en su lugar, sin deslizar desde la esquina
+                ind.style.transition = 'none';
+                set();
+                void ind.offsetWidth;          // fuerza el reflow para que no se anime
+                ind.style.transition = '';
+                placed = true;
+            } else {
+                set();
+            }
             ind.style.opacity = '1';
-            ind.style.setProperty('--x', sel.offsetLeft + 'px');
-            ind.style.setProperty('--w', sel.offsetWidth + 'px');
-            ind.style.setProperty('--y', sel.offsetTop + 'px');
-            ind.style.setProperty('--h', sel.offsetHeight + 'px');
         }
 
         // Re-ubicar cuando cambia "active" / display de un botón, o las columnas del nav

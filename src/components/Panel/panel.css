@@ -1898,6 +1898,8 @@ ripple {
     --glass-bg: rgba(249, 249, 249, .34);
     --spec-in: rgba(255, 255, 255, .55);
     --rim-w: calc(var(--size) * var(--rim-k));
+    --nb-ind: rgba(118, 118, 128, .14);
+    --nb-ind-line: #0000000d;
 
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -1965,7 +1967,7 @@ ripple {
         color: #2563eb;
     }
 
-    .mobile-bottom-item.mobile-bottom-logout:hover {
+    .mobile-bottom-item.mobile-bottom-logout:active {
         background: rgb(253 0 0 / 12%);
         /* box-shadow: 1px 1px 1px 0px rgb(255 124 124 / 60%) inset, -1px -1px 1px 0px rgba(var(--neutral-background), 0.60) inset, 0px 0px 16px 0px rgba(255, 0, 0, 0.26); */
         border: solid 1px #ff00000d; 
@@ -1981,6 +1983,8 @@ ripple {
     --glass-bg: rgba(249, 249, 249, .34);
     --spec-in: rgba(255, 255, 255, .55);
     --rim-w: calc(var(--size) * var(--rim-k));
+    --nb-ind: rgba(118, 118, 128, .14);
+    --nb-ind-line: #0000000d;
 
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -2048,6 +2052,50 @@ ripple {
         flex-shrink: 0;
         width: 22px;
         height: 22px;
+    }
+    
+    /* Pastilla gris deslizante estilo iOS 27 (la crea nav-indicator.js) */
+    .nav-ind {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--w, 0);
+        height: var(--h, 0);
+        border-radius: 50px;
+        background: var(--nb-ind);
+        box-shadow: inset 0 0 0 .5px var(--nb-ind-line);
+        transform: translate(var(--x, 0), var(--y, 0)) scale(var(--s, 1));
+        --rim-w: 0px; 
+        opacity: 0;
+        pointer-events: none;
+        z-index: 0;
+    }
+    .nav-ind::after {                       /* borde iOS 27 de la pastilla */
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        border: var(--rim-w) solid transparent;
+        background: linear-gradient(90deg,
+            rgba(0, 0, 0, var(--rim-side)) 0,
+            rgba(0, 0, 0, var(--rim-top)) 20px,
+            rgba(0, 0, 0, var(--rim-top)) calc(100% - 20px),
+            rgba(0, 0, 0, var(--rim-side)) 100%) border-box;
+        -webkit-mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0) border-box;
+        -webkit-mask-composite: xor;
+        mask: linear-gradient(#000 0 0) padding-box, linear-gradient(#000 0 0) border-box;
+        mask-composite: exclude;
+    }
+    .mobile-top-nav.ready .nav-ind,
+    .mobile-bottom-nav.ready .nav-ind {
+        transition: transform .55s cubic-bezier(.34, 1.45, .5, 1),
+                    width .55s cubic-bezier(.34, 1.45, .5, 1),
+                    height .55s cubic-bezier(.34, 1.45, .5, 1),
+                    opacity .2s;
+    }
+    .mobile-top-nav:has(.mobile-top-item:active) .nav-ind,
+    .mobile-bottom-nav:has(.mobile-bottom-item:active) .nav-ind {
+        --s: 1.08;
     }
 
     #accountModal .modal-container {
